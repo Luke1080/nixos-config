@@ -66,6 +66,7 @@
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     fetch
     ghostty
+    xwayland-satellite
     noctalia
   ];
 

@@ -102,6 +102,7 @@ window-rule {
     open-focused false
 }
 
+spawn-at-startup "noctalia"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "fish" "-c" "~/.config/niri/pip-fullscreen.fish"
 spawn-at-startup "fish" "-c" "env QT_QPA_PLATFORM=xcb openrgb --minimized"
