@@ -101,4 +101,10 @@ in
     source = ./dotfiles/millennium/themes;
     recursive = true;
   };
+
+  # Ghostty (config & custom.css)
+  xdg.configFile."ghostty" = {
+    source = ./dotfiles/ghostty;
+    recursive = true;
+  };
 }

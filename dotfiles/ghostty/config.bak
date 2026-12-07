@@ -1,0 +1,62 @@
+copy-on-select = clipboard
+keybind = ctrl+c=copy_to_clipboard
+clipboard-paste-bracketed-safe = false
+clipboard-paste-protection = false
+font-family = JetBrainsMono Nerd Font
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+background-opacity = 0.0
+unfocused-split-opacity = 0.6
+minimum-contrast = 1.8
+background = #262a36
+foreground = #d9e4eb
+cursor-color = #5edbbb
+palette = 0=#0a1519
+palette = 1=#ffb4ab
+palette = 2=#89d0ee
+palette = 3=#86d6be
+palette = 4=#5edbbb
+palette = 5=#5edbbb
+palette = 6=#89d0ee
+palette = 7=#b4cad5
+palette = 8=#162126
+palette = 9=#ffb4ab
+palette = 10=#89d0ee
+palette = 11=#86d6be
+palette = 12=#5edbbb
+palette = 13=#5edbbb
+palette = 14=#89d0ee
+palette = 15=#d9e4eb
+minimum-contrast = 1.8
+confirm-close-surface = false
+confirm-close-surface = false
+confirm-close-surface = false

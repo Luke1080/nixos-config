@@ -1,0 +1,11 @@
+theme = noctalia
+gtk-custom-css = /home/luke1080/.config/ghostty/custom.css
+font-family = JetBrainsMono Nerd Font
+copy-on-select = clipboard
+keybind = ctrl+c=copy_to_clipboard
+clipboard-paste-bracketed-safe = false
+clipboard-paste-protection = false
+background-opacity = 0.0
+unfocused-split-opacity = 0.6
+minimum-contrast = 1.8
+confirm-close-surface = false

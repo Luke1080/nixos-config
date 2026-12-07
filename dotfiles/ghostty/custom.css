@@ -1,0 +1,8 @@
+dialog, dialog.floating, window.dialog, window.messagedialog, popover > contents, sheet, sheet > contents {
+  background-color: alpha(@window_bg_color, 0.65);
+  background-image: none;
+}
+
+dialog .background, sheet .background, .dialog-vbox, alertdialog {
+  background-color: transparent;
+}
