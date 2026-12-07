@@ -73,4 +73,16 @@ in
       ./dotfiles/noctalia/vm/settings.toml
     else
       config.lib.file.mkOutOfStoreSymlink "/home/lucash/nixos-config/dotfiles/noctalia/desktop/settings.toml";
+
+  # Randomized fetch wrapper (presets 1, 2, 3, and 5)
+    home.packages = [
+      (pkgs.writeShellScriptBin "fetch" ''
+        case $((RANDOM % 4)) in
+          0) exec ${pkgs.fetch}/bin/fetch --shading-chars " ⠁⠃⠇⠏⠟⠿⣿" --height 40 --depth 1.8 --size 1.2 "$@" ;;
+          1) exec ${pkgs.fetch}/bin/fetch --shading-chars " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@\$" --height 42 --depth 1.8 --size 1.2 "$@" ;;
+          2) exec ${pkgs.fetch}/bin/fetch --shading-chars " ·∘○◎●" --height 38 --depth 1.6 --size 1.2 "$@" ;;
+          3) exec ${pkgs.fetch}/bin/fetch --shading-mode sextants --height 48 --depth 1.0 --size 1.1 "$@" ;;
+        esac
+      '')
+    ];
 }
