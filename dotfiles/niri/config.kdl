@@ -1,17 +1,20 @@
 prefer-no-csd
+screenshot-path null
 
-include "./cfg/animation.kdl"
-include "./cfg/autostart.kdl"
+include "./cfg/appearance.kdl"
 include "./cfg/keybinds.kdl"
-include "./cfg/input.kdl"
-include "./cfg/display.kdl"
-include "./cfg/layout.kdl"
 include "./cfg/rules.kdl"
-include "./cfg/misc.kdl"
 include "noctalia.kdl"
 
 environment {
     _JAVA_AWT_WM_NONREPARENTING "1"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+    PHONE_MAC_ADDRESS "2C:18:09:C7:C3:BF"
 }
 
 blur {
@@ -21,12 +24,10 @@ blur {
     saturation 1.2
 }
 
-// Global default
 window-rule {
     draw-border-with-background false
 }
 
-// Blur-only apps
 window-rule {
     match app-id="Strawberry"
     match app-id="org.gnome.Nautilus"
@@ -51,12 +52,8 @@ window-rule {
 
 window-rule {
     match app-id=r#"(?i)hebnix"#
-    border {
-        off
-    }
-    focus-ring {
-        off
-    }
+    border { off; }
+    focus-ring { off; }
     background-effect {
         blur true
         saturation 1.1
@@ -70,12 +67,8 @@ window-rule {
 
 window-rule {
     match app-id="steam" title="^Steam$"
-    border {
-        off
-    }
-    focus-ring {
-        off
-    }
+    border { off; }
+    focus-ring { off; }
     background-effect {
         blur true
         saturation 1.1
@@ -107,4 +100,46 @@ window-rule {
     open-on-output "HDMI-A-1"
     open-fullscreen true
     open-focused false
+}
+
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "fish" "-c" "~/.config/niri/pip-fullscreen.fish"
+spawn-at-startup "fish" "-c" "env QT_QPA_PLATFORM=xcb openrgb --minimized"
+
+output "LG Electronics LG ULTRAGEAR 108NTRL2B022" {
+    mode "3440x1440@160.000"
+    position x=0 y=0
+    scale 1
+}
+
+output "Hewlett Packard HP w2338h CNC9191HX0" {
+    mode "1920x1080@60.000"
+    position x=3440 y=-810
+    scale 1
+}
+
+input {
+    keyboard {
+        xkb {}
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    mouse {}
+    workspace-auto-back-and-forth
+}
+
+cursor {
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 24
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+hotkey-overlay {
+    skip-at-startup
 }

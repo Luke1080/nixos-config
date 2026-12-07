@@ -60,16 +60,17 @@ in
       ];
     };
   };
-# Niri (.kdl configs - shared across both hosts)
+
+  # Niri (.kdl configs - shared across both hosts)
   xdg.configFile."niri" = {
     source = ./dotfiles/niri;
     recursive = true;
   };
 
-  # Noctalia (auto-selects vm or desktop settings.toml, live-editable)
+  # Noctalia (portable store symlink on vm, live-editable symlink on desktop)
   home.file.".local/state/noctalia/settings.toml".source =
-    let
-      hostDir = if osConfig.networking.hostName == "nixos-vm" then "vm" else "desktop";
-    in
-    config.lib.file.mkOutOfStoreSymlink "/home/lucash/nixos-config/dotfiles/noctalia/${hostDir}/settings.toml";
+    if osConfig.networking.hostName == "nixos-vm" then
+      ./dotfiles/noctalia/vm/settings.toml
+    else
+      config.lib.file.mkOutOfStoreSymlink "/home/lucash/nixos-config/dotfiles/noctalia/desktop/settings.toml";
 }
