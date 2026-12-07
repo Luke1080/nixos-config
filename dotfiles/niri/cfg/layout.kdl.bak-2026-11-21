@@ -1,0 +1,26 @@
+    layout {
+        gaps 1
+        center-focused-column "never"
+        background-color "transparent"
+
+        preset-column-widths {
+            proportion 0.33333
+            proportion 0.5
+            proportion 0.66667
+            proportion 1.0
+        }
+
+        struts {}
+
+        focus-ring {
+            width 0
+            active-gradient from="#677ee4" to="#835cd6" angle=45
+            inactive-gradient from="#677ee4" to="#835cd6" angle=45
+        }
+
+        border {
+            off
+        }
+    }
+
+

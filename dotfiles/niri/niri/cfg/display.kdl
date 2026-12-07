@@ -1,0 +1,11 @@
+output "LG Electronics LG ULTRAGEAR 108NTRL2B022" {
+    mode "3440x1440@160.000"
+    position x=0 y=0
+    scale 1
+}
+
+output "Hewlett Packard HP w2338h CNC9191HX0" {
+    mode "1920x1080@60.000"
+    position x=3440 y=-810
+    scale 1
+}
