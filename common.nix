@@ -50,10 +50,17 @@
     packages = with pkgs; [];
   };
 
+  # Home Manager
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.lucash = import ./home.nix;
+  };
+
   # System packages
   environment.systemPackages = with pkgs; [
-    inputs.zen.packages.${pkgs.system}.default
-    inputs.luciole.packages.${pkgs.system}.default
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     fetch
     ghostty
     noctalia

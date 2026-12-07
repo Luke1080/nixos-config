@@ -1,11 +1,15 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen.url = "github:0xc000022070/zen-browser-flake";
     luciole.url = "github:noctalia-dev/luciole";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     nixosConfigurations = {
       vm = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -13,6 +17,7 @@
         modules = [
           ./common.nix
           ./hosts/vm
+          home-manager.nixosModules.home-manager
         ];
       };
 
@@ -22,6 +27,7 @@
         modules = [
           ./common.nix
           ./hosts/desktop
+          home-manager.nixosModules.home-manager
         ];
       };
     };
