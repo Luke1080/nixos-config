@@ -90,4 +90,15 @@ in
     source = ./wallpapers;
     recursive = true;
   };
+  
+  # Steam Millennium (1:1 config, plugins, and themes)
+  xdg.configFile."millennium/config.json".source = ./dotfiles/millennium/config.json;
+  xdg.dataFile."millennium/plugins" = {
+    source = ./dotfiles/millennium/plugins;
+    recursive = true;
+  };
+  xdg.dataFile."millennium/themes" = {
+    source = ./dotfiles/millennium/themes;
+    recursive = true;
+  };
 }

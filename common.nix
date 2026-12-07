@@ -60,6 +60,8 @@
   };
 
   # System packages
+  programs.steam.enable = true;
+
   environment.systemPackages = with pkgs; [
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     fetch
