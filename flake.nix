@@ -7,6 +7,7 @@
     };
     zen.url = "github:0xc000022070/zen-browser-flake";
     luciole.url = "github:noctalia-dev/luciole";
+    millennium.url = "github:re1n0/nixos-millennium";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
@@ -18,6 +19,7 @@
           ./common.nix
           ./hosts/vm
           home-manager.nixosModules.home-manager
+          inputs.millennium.nixosModules.default
         ];
       };
 
@@ -28,6 +30,7 @@
           ./common.nix
           ./hosts/desktop
           home-manager.nixosModules.home-manager
+          inputs.millennium.nixosModules.default
         ];
       };
     };
